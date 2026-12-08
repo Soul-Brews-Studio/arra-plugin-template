@@ -1,0 +1,34 @@
+{
+  "name": "example",
+  "version": "0.1.0",
+  "description": "Template plugin: one API route, one MCP tool, one menu item and one page. Copy it, rename it, replace the example handlers.",
+  "entry": "./index.ts",
+  "tier": "extra",
+  "pages": [{ "path": "/map?view=example", "mjs": "example.mjs" }],
+  "ui": [],
+  "menu": [{ "section": "workspace", "label": "Example", "path": "/map?view=example", "order": 90 }],
+  "mcpTools": [
+    {
+      "name": "oracle_example_hello",
+      "group": "example",
+      "handler": "helloTool",
+      "readOnly": true,
+      "description": "Say hello. Replace this with what your tool does and when an agent should call it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "name": { "type": "string", "description": "Who to greet (default: the configured greeting target)." } }
+      }
+    }
+  ],
+  "apiRoutes": [
+    { "path": "/api/plugins/example/hello", "methods": ["GET"], "handler": "hello" }
+  ],
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "greeting": { "type": "string", "description": "The word the greeting starts with." },
+      "target": { "type": "string", "description": "Who is greeted when the caller names nobody." }
+    }
+  },
+  "config": { "greeting": "hello", "target": "world" }
+}

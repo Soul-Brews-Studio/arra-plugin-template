@@ -1,0 +1,17 @@
+name: check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: extractions/setup-just@v2
+      # The contract test loads the plugin through arra's real loader, so it needs arra's source.
+      # ARRA_REF: the arra tag or branch this plugin is tested against (its minArra in arra-plugins/index.json).
+      - name: Clone arra next to the plugin
+        run: |
+          git clone --depth 1 --branch "${ARRA_REF:-alpha}" https://github.com/Soul-Brews-Studio/arra-oracle-v3.git ../arra-oracle-v3
+          cd ../arra-oracle-v3 && bun install --frozen-lockfile
+      - run: sudo apt-get install -y ripgrep
+      - run: just check test
