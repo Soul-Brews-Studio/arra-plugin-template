@@ -65,3 +65,5 @@ just check test
 ```
 
 `just test` runs `bun test --isolate tests/`. The contract test fails, it does not skip, when `ARRA_DIR` does not point at an arra checkout.
+
+Versioning: CalVer `yy.m.d-alpha.HMM`, `just calver` to bump.

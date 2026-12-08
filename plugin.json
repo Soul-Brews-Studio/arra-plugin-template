@@ -1,6 +1,6 @@
 {
   "name": "example",
-  "version": "0.1.0",
+  "version": "26.12.8-alpha.1436",
   "description": "Template plugin: one API route, one MCP tool, one menu item and one page. Copy it, rename it, replace the example handlers.",
   "entry": "./index.ts",
   "tier": "extra",
