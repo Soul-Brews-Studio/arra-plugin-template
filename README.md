@@ -41,7 +41,7 @@ just install           # copies into ~/.arra/plugins/<name>; no restart
 
 | variable | default | meaning |
 |---|---|---|
-| `ARRA_DIR` | `../arra-oracle-v3` | a checkout of arra-oracle-v3 with `node_modules`; the contract test imports its loader |
+| `ARRA_DIR` | `../arra-oracle-v3` | a checkout of arra-oracle-v3 with `node_modules`, new enough to have `src/catalog/installed.ts`; the contract test imports its loader and catalog reader |
 | `ARRA_PLUGINS` | `~/.arra/plugins` | where `just install` copies the plugin |
 | `ARRA_REF` (CI) | `alpha` | the arra tag or branch CI tests against |
 
